@@ -181,7 +181,7 @@ function Navbar() {
               X OFFICIAL KANALLAR
             </Link>
             <Link to="/proje-destek" onClick={closeMenu}>
-              PROJEYE DESTEK OL
+              ARŞİV KATKISI
             </Link>
             <Link to="/fan-gonderileri" onClick={closeMenu}>
               FAN ESERLERİ GALERİSİ
