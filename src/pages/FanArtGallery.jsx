@@ -4,62 +4,6 @@ import { FaPlay, FaTwitter, FaTiktok } from 'react-icons/fa';
 const artworks = [
   { 
     id: 1,
-    title: "Haktan & Aytek benzerliği.", 
-    platform: "X",
-    tags: ["Şerif Furtuna", "Aytek Şayan", "Haktan Akarçeşme"],
-    coverImage: "/haktan.jpeg",
-    url: "https://x.com/i/status/2040734409280639229" 
-  },
-  { 
-    id: 2,
-    title: "Haktan & Aytek benzerliği vol2", 
-    platform: "X",
-    tags: ["Şerif Furtuna", "Aytek Şayan", "Haktan Akarçeşme"],
-    coverImage: "/haktan2.jpeg",
-    url: "https://x.com/i/status/2061053121829200270" 
-  },
-  { 
-    id: 3,
-    title: "cıvıl cıvıl şerif psikolojik vakaya dönüşüyor.", 
-    platform: "X",
-    tags: ["Şerif Furtuna", "Aytek Şayan"],
-    coverImage: "/psikolojikvaka.jpeg",
-    url: "https://x.com/i/status/2015398515061497897" 
-  },
-  { 
-    id: 4,
-    title: "abartılması gereken bir sahne.", 
-    platform: "X",
-    tags: ["Şerif Furtuna", "Aytek Şayan"],
-    coverImage: "/abartilmasigerekensahne.jpeg",
-    url: "https://x.com/i/status/1995918721424990387" 
-  },
-  { 
-    id: 5,
-    title: "Şerif Furtuna tanıtım sahnesi.", 
-    platform: "X",
-    tags: ["Şerif Furtuna", "Aytek Şayan"],
-    coverImage: "/tanitim.jpeg",
-    url: "https://x.com/i/status/2007423704167243996" 
-  },
-  { 
-    id: 6,
-    title: "Kaliteli oyuncu.", 
-    platform: "X",
-    tags: ["Şerif Furtuna", "Aytek Şayan"],
-    coverImage: "/kaliteli.jpeg",
-    url: "https://x.com/i/status/2024070681986560381" 
-  },
-  { 
-    id: 7,
-    title: "Şerif Furtuna kaçış.", 
-    platform: "X",
-    tags: ["Şerif Furtuna", "Aytek Şayan"],
-    coverImage: "/kacis.jpeg",
-    url: "https://x.com/i/status/2030022864431091722" 
-  },
-  { 
-    id: 8,
     title: "Komik Şerif Furtuna kesitleri.", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -67,7 +11,7 @@ const artworks = [
     url: "https://x.com/i/status/2004848306992849253" 
   },
   { 
-    id: 9,
+    id: 2,
     title: "Şerif'in en büyük savaşı kendisi.'", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -75,7 +19,7 @@ const artworks = [
     url: "https://x.com/i/status/2002481223067972005" 
   },
   { 
-    id: 10,
+    id: 3,
     title: "Humor", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -83,7 +27,7 @@ const artworks = [
     url: "https://x.com/i/status/2004899100622545049" 
   },
   { 
-    id: 11,
+    id: 4,
     title: "Kendine iyi bak.", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -91,7 +35,7 @@ const artworks = [
     url: "https://x.com/i/status/2005593054887952852" 
   },
   { 
-    id: 12,
+    id: 5,
     title: "Şerif Furtuna fictional bir karakter.", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -99,7 +43,7 @@ const artworks = [
     url: "https://x.com/i/status/2006710350092087329" 
   },
   { 
-    id: 13,
+    id: 6,
     title: "different fonts.", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -107,7 +51,7 @@ const artworks = [
     url: "https://x.com/i/status/2007830234448466401" 
   },
   { 
-    id: 14,
+    id: 7,
     title: "heathens.", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -115,7 +59,7 @@ const artworks = [
     url: "https://x.com/i/status/2008636494764708149" 
   },
   { 
-    id: 15,
+    id: 8,
     title: "Ghetto Şerif Furtuna.", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -123,7 +67,7 @@ const artworks = [
     url: "https://x.com/i/status/2009939462537564226" 
   },
   { 
-    id: 16,
+    id: 9,
     title: "Vuruldum ama ölmedumki.", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -131,7 +75,7 @@ const artworks = [
     url: "https://x.com/i/status/2009999415973655005" 
   },
   { 
-    id: 17,
+    id: 10,
     title: "Bir şehir sanki karşında ⛓️💥", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -139,7 +83,7 @@ const artworks = [
     url: "https://x.com/LunarisOne/status/2043014450945446061" 
   },
   { 
-    id: 18,
+    id: 11,
     title: "yalnızlık.", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -147,7 +91,7 @@ const artworks = [
     url: "https://x.com/LunarisOne/status/2040200706276171836" 
   },
   { 
-    id: 19,
+    id: 12,
     title: "sabaha kadar namaz kıl ne fayda..", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -155,7 +99,7 @@ const artworks = [
     url: "https://x.com/chicolw/status/2040006537016435055" 
   },
   { 
-    id: 20,
+    id: 13,
     title: "kuyuya atılınca hakkını helal etmediği annesini sayıklıyor 🥲", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -163,7 +107,7 @@ const artworks = [
     url: "https://x.com/chicolw/status/2048077231046471823" 
   },
   { 
-    id: 21,
+    id: 14,
     title: "şerif furtuna geliyor 🚶🏻şerif furtuna gidiyor 🚶🏻‍➡️", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -171,7 +115,7 @@ const artworks = [
     url: "https://x.com/chicolw/status/2048434533008060601" 
   },
   { 
-    id: 22,
+    id: 15,
     title: "inadına inadına darbuka.", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -179,7 +123,7 @@ const artworks = [
     url: "https://x.com/chicolw/status/2052468338274574821" 
   },
   { 
-    id: 23,
+    id: 16,
     title: "çay.", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -187,7 +131,7 @@ const artworks = [
     url: "https://x.com/chicolw/status/2057368402587512846" 
   },
   { 
-    id: 24,
+    id: 17,
     title: "Aytek Şayan resitali.", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -195,7 +139,7 @@ const artworks = [
     url: "https://x.com/chicolw/status/2061118089786179832" 
   },
   { 
-    id: 25,
+    id: 18,
     title: "bordo gömlek.", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -203,7 +147,7 @@ const artworks = [
     url: "https://x.com/chicolw/status/2061526675251237038" 
   },
   { 
-    id: 26,
+    id: 19,
     title: "şerif furtuna core", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -211,7 +155,7 @@ const artworks = [
     url: "https://x.com/chicolw/status/2040354168334950852" 
   },
   { 
-    id: 27,
+    id: 20,
     title: "resital.", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -219,7 +163,7 @@ const artworks = [
     url: "https://x.com/ittsmiiaa/status/2050590625096184252" 
   },
   { 
-    id: 28,
+    id: 21,
     title: "cehenneme çevireceğim hayatınızı…", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -227,7 +171,7 @@ const artworks = [
     url: "https://x.com/ittsmiiaa/status/2043311920325726392" 
   },
   { 
-    id: 29,
+    id: 22,
     title: "Tiyatro Günü.", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -235,7 +179,7 @@ const artworks = [
     url: "https://x.com/ittsmiiaa/status/2037492224167190921" 
   },
   { 
-    id: 30,
+    id: 23,
     title: "AYTEK ŞAYAN.", 
     platform: "X",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -243,7 +187,7 @@ const artworks = [
     url: "https://x.com/ittsmiiaa/status/2022585339202933183" 
   },
   { 
-    id: 31,
+    id: 24,
     title: "Şerif & Eleni", 
     platform: "TikTok",
     tags: ["Şerif Furtuna", "Eleni"],
@@ -251,7 +195,7 @@ const artworks = [
     url: "https://vt.tiktok.com/ZSQ8Vb6JR/" 
   },
   { 
-    id: 32,
+    id: 25,
     title: "harmony.", 
     platform: "TikTok",
     tags: ["Şerif Furtuna", "Eleni"],
@@ -259,7 +203,7 @@ const artworks = [
     url: "https://vt.tiktok.com/ZSQ8V4X5x/" 
   },
   { 
-    id: 33,
+    id: 26,
     title: "Şerif Karizma Furtuna.", 
     platform: "TikTok",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -267,7 +211,7 @@ const artworks = [
     url: "https://vt.tiktok.com/ZSQ8VGK8q/" 
   },
   { 
-    id: 34,
+    id: 27,
     title: "Göz kırpma.", 
     platform: "TikTok",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
@@ -275,47 +219,39 @@ const artworks = [
     url: "https://vt.tiktok.com/ZSQ8VWmtB/" 
   },
   { 
-    id: 35,
+    id: 28,
     title: "Haktan & Aytek", 
     platform: "TikTok",
-    tags: ["Şerif Furtuna", "Aytek Şayan" , "Haktan Akarçeşme"],
+    tags: ["Şerif Furtuna", "Aytek Şayan", "Haktan Akarçeşme"],
     coverImage: "/2haktan.jpeg",
     url: "https://vt.tiktok.com/ZSQ8Vqe2A/" 
   },
   { 
-    id: 36,
-    title: "Şerif & Eleni", 
-    platform: "TikTok",
-    tags: ["Şerif Furtuna", "Aytek Şayan" , "Eleni"],
-    coverImage: "/eleni.jpeg",
-    url: "https://vt.tiktok.com/ZSQ8V5qAL/" 
-  },
-   { 
-    id: 37,
+    id: 29,
     title: "darbuka", 
     platform: "TikTok",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
     coverImage: "/darbuka.jpeg",
     url: "https://vt.tiktok.com/ZSQ8q2wnA/" 
   },
-   { 
-    id: 38,
+  { 
+    id: 30,
     title: "hadi la ordan", 
     platform: "TikTok",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
     coverImage: "/hadi.jpeg",
     url: "https://vt.tiktok.com/ZSQ8VEAag/" 
   },
-   { 
-    id: 39,
+  { 
+    id: 31,
     title: "Karizma.", 
     platform: "TikTok",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
     coverImage: "/karizma.jpeg",
     url: "https://vt.tiktok.com/ZSQ8qNegS/" 
   },
-   { 
-    id: 40,
+  { 
+    id: 32,
     title: "Sadece sevilmek istedim.", 
     platform: "TikTok",
     tags: ["Şerif Furtuna", "Aytek Şayan"],
