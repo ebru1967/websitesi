@@ -222,16 +222,17 @@ function FCChannels() {
             </a>
           </div>
 
-          <div className="channel-card">
+                    <div className="channel-card">
             <FaTiktok size={30} style={{ color: 'var(--accent-dark)', marginBottom: '1rem' }} />
             <h3 style={{ color: 'var(--accent-dark)', marginBottom: '0.5rem', fontFamily: 'var(--font-heading)' }}>TIKTOK VİDEO & EDİT</h3>
             <p style={{ color: 'var(--text-main)', opacity: 0.8, marginBottom: '1.5rem', fontSize: '0.95rem' }}>
-              Editler için. (@nachtblick33)
+              Editler için. (@chicollw)
             </p>
-            <a href="https://www.tiktok.com/@nachtblick33" target="_blank" rel="noreferrer" className="channel-btn">
+            <a href="https://www.tiktok.com/@chicollw" target="_blank" rel="noreferrer" className="channel-btn">
               TIKTOK'A GİT ↗
             </a>
           </div>
+
         </div>
       </div>
     </div>
