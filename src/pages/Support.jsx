@@ -1,33 +1,20 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 
 const CONTRIBUTION_TYPES = [
-  { id: 'video', label: 'VİDEO / KLİP', emoji: '🎬' },
-  { id: 'foto', label: 'FOTOĞRAF', emoji: '📸' },
-  { id: 'soylesi', label: 'RÖPORTAJ / SÖYLEŞİ', emoji: '🎙️' },
-  { id: 'replik', label: 'REPLİK / ANI', emoji: '✏️' },
-  { id: 'basin', label: 'BASIN KUPÜRÜ', emoji: '📰' },
-  { id: 'diger', label: 'DİĞER', emoji: '🗃️' },
+  { id: 'video', label: 'VİDEO / KESİT' },
+  { id: 'foto', label: 'FOTOĞRAF' },
+  { id: 'soylesi', label: 'RÖPORTAJ / SÖYLEŞİ' },
+  { id: 'replik', label: 'REPLİK' },
+  { id: 'basin', label: 'BASIN KUPÜRÜ' },
+  { id: 'diger', label: 'DİĞER' },
 ];
 
 const CONTACT_EMAIL = 'aytekofc@gmail.com';
-const VISIT_COUNTER_KEY = 'fc_supportPageVisits';
 
 function Support() {
   const [selectedTypes, setSelectedTypes] = useState([]);
   const [note, setNote] = useState('');
   const [copied, setCopied] = useState(false);
-  const [visitCount, setVisitCount] = useState(null);
-
-  // Sayfayı kaç kişi ziyaret etti (dürüst bir sayaç — gerçek tıklama verisi)
-  useEffect(() => {
-    try {
-      const current = parseInt(localStorage.getItem(VISIT_COUNTER_KEY) || '0', 10) + 1;
-      localStorage.setItem(VISIT_COUNTER_KEY, current.toString());
-      setVisitCount(current);
-    } catch (e) {
-      setVisitCount(null);
-    }
-  }, []);
 
   const toggleType = (id) => {
     setSelectedTypes((prev) =>
@@ -42,23 +29,18 @@ function Support() {
       .join(', ');
 
     const subject = typeLabels
-      ? `Arşiv Katkısı: ${typeLabels}`
-      : 'Arşiv Katkısı';
+      ? `Arşiv Kaydı: ${typeLabels}`
+      : 'Arşiv Kayıt Bildirimi';
 
-    const bodyLines = [
-      typeLabels ? `Katkı Türü: ${typeLabels}` : 'Katkı Türü: (belirtilmedi)',
+    const body = [
+      typeLabels ? `Kategori: ${typeLabels}` : 'Kategori: Belirtilmedi',
       '',
       note ? `Not: ${note}` : 'Not: ',
       '',
-      '--- Dosyaları bu maile ekleyebilir veya bir bulut linki paylaşabilirsiniz ---',
-    ];
+      '--- Dosyaları maile ekleyebilir veya link olarak paylaşabilirsiniz ---',
+    ].join('\n');
 
-    const params = new URLSearchParams({
-      subject,
-      body: bodyLines.join('\n'),
-    });
-
-    return `mailto:${CONTACT_EMAIL}?${params.toString()}`;
+    return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }, [selectedTypes, note]);
 
   const handleCopyEmail = async () => {
@@ -77,48 +59,25 @@ function Support() {
         .contribution-card {
           background: var(--bg-card);
           border: 1px solid rgba(84, 107, 65, 0.2);
+          border-left: 4px solid var(--accent-dark);
           border-radius: 4px;
-          padding: 3.5rem 3rem;
+          padding: 3rem;
           max-width: 640px;
           margin: 0 auto;
-          text-align: center;
-          box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
           transition: border-color 0.3s ease;
         }
 
-        .contribution-card:hover {
-          border-color: var(--accent-dark);
-        }
-
-        @keyframes floatIcon {
-          0% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-8px) rotate(-2deg); }
-          100% { transform: translateY(0px) rotate(0deg); }
-        }
-
-        .floating-icon {
-          display: inline-block;
-          font-size: 3rem;
-          margin-bottom: 1rem;
-          opacity: 0.85;
-          animation: floatIcon 3s ease-in-out infinite;
-        }
-
         .support-intro {
-          color: var(--accent-light);
-          line-height: 1.8;
-          font-size: 1.05rem;
-          max-width: 480px;
-          margin: 0 auto 2.5rem;
+          color: var(--text-main);
+          opacity: 0.85;
+          line-height: 1.7;
+          font-size: 0.98rem;
+          margin: 0 0 2rem 0;
         }
 
-        /* --- KATKI FİŞİ FORMU --- */
         .dossier-form {
           text-align: left;
-          background: rgba(84, 107, 65, 0.03);
-          border: 1px dashed rgba(84, 107, 65, 0.3);
-          border-radius: 8px;
-          padding: 2rem;
         }
 
         .dossier-form-label {
@@ -127,8 +86,8 @@ function Support() {
           font-weight: 700;
           letter-spacing: 1.5px;
           color: var(--accent-dark);
-          opacity: 0.7;
-          margin-bottom: 0.9rem;
+          opacity: 0.75;
+          margin-bottom: 0.8rem;
           display: block;
         }
 
@@ -140,16 +99,13 @@ function Support() {
         }
 
         .type-chip {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.4rem;
           font-family: var(--font-heading);
           font-size: 0.75rem;
           font-weight: 700;
-          letter-spacing: 0.5px;
-          padding: 0.55rem 1rem;
-          border-radius: 30px;
-          border: 1px solid rgba(84, 107, 65, 0.35);
+          letter-spacing: 0.8px;
+          padding: 0.5rem 1.1rem;
+          border-radius: 4px;
+          border: 1px solid rgba(84, 107, 65, 0.3);
           background: transparent;
           color: var(--text-main);
           cursor: pointer;
@@ -158,6 +114,7 @@ function Support() {
 
         .type-chip:hover {
           border-color: var(--accent-dark);
+          color: var(--accent-dark);
         }
 
         .type-chip.selected {
@@ -168,11 +125,11 @@ function Support() {
 
         .dossier-note {
           width: 100%;
-          min-height: 90px;
+          min-height: 100px;
           resize: vertical;
           background: var(--bg-main);
           border: 1px solid rgba(84, 107, 65, 0.25);
-          border-radius: 6px;
+          border-radius: 4px;
           padding: 0.9rem 1.1rem;
           font-family: var(--font-body);
           font-size: 0.95rem;
@@ -186,95 +143,81 @@ function Support() {
         }
 
         .dossier-note::placeholder {
-          opacity: 0.5;
+          opacity: 0.45;
         }
 
         .dossier-actions {
           display: flex;
           gap: 0.8rem;
-          justify-content: center;
           flex-wrap: wrap;
-          margin-top: 2.2rem;
+          margin-top: 2rem;
         }
 
         .cta-btn {
           display: inline-flex;
           align-items: center;
-          gap: 0.5rem;
-          padding: 1rem 2.2rem;
+          justify-content: center;
+          padding: 0.85rem 1.8rem;
           border: 1px solid var(--accent-dark);
-          color: var(--accent-dark);
+          color: var(--bg-main);
+          background: var(--accent-dark);
           font-family: var(--font-heading);
           font-weight: 700;
-          letter-spacing: 2px;
+          letter-spacing: 1.5px;
           text-decoration: none;
-          transition: all 0.3s ease;
+          transition: all 0.25s ease;
           text-transform: uppercase;
-          font-size: 0.85rem;
-          border-radius: 30px;
-          background: transparent;
+          font-size: 0.8rem;
+          border-radius: 4px;
           cursor: pointer;
         }
 
         .cta-btn:hover {
-          background: var(--accent-dark);
-          color: white;
-          box-shadow: 0 5px 15px rgba(84, 107, 65, 0.3);
+          opacity: 0.88;
         }
 
         .cta-btn.secondary {
+          background: transparent;
           border-color: rgba(84, 107, 65, 0.35);
-          color: var(--text-main);
+          color: var(--accent-dark);
         }
 
         .cta-btn.secondary:hover {
-          background: transparent;
-          color: var(--accent-dark);
           border-color: var(--accent-dark);
-          box-shadow: none;
+          background: rgba(84, 107, 65, 0.06);
+          opacity: 1;
         }
 
         .copied-toast {
           font-family: 'Space Mono', monospace;
           font-size: 0.75rem;
           color: var(--accent-dark);
-          margin-top: 0.8rem;
-        }
-
-        .support-footnote {
-          margin-top: 2.5rem;
-          font-family: 'Space Mono', monospace;
-          font-size: 0.75rem;
-          opacity: 0.5;
-          text-align: center;
+          margin-top: 1rem;
         }
 
         @media (max-width: 600px) {
           .contribution-card {
-            padding: 2.5rem 1.5rem;
+            padding: 2rem 1.5rem;
           }
-          .dossier-form {
-            padding: 1.5rem;
+          .cta-btn {
+            width: 100%;
           }
         }
       `}</style>
 
-      <div className="section-header-editorial" style={{ textAlign: 'center', marginBottom: '4rem', paddingTop: '0', marginTop: '-3rem' }}>
-        <span className="archive-badge">// ARŞİV KATKISI</span>
-        <h1 className="editorial-title">BİRLİKTE BİRİKTİRELİM</h1>
-        <p className="editorial-subtitle">Bu arşiv senin katkılarınla büyüyor.</p>
+      <div className="section-header-editorial" style={{ textAlign: 'center', marginBottom: '3.5rem', paddingTop: '0', marginTop: '-3rem' }}>
+        <span className="archive-badge">// ARŞİV KAYIT MASASI</span>
+        <h1 className="editorial-title">KAYIT BİLDİRİMİ</h1>
+        <p className="editorial-subtitle">Arşivde yer almayan bir görsel, kesit veya röportajı buradan iletebilirsiniz.</p>
       </div>
 
       <div className="contribution-card">
-        <div className="floating-icon">🗂️</div>
         <p className="support-intro">
-          Aytek Şayan'a dair elinde olan, burada yer almayan kesitleri, replikleri veya
-          görselleri bizimle paylaşarak bu dijital müzenin bir parçası ol. Aşağıdan katkı
-          türünü seç, mail otomatik hazırlansın.
+          Elinde siteye eklenmemiş eski bir röportaj, set fotoğrafı, video kesiti veya düzeltilmesi gereken bir bilgi varsa kategorisini seçip doğrudan mail ile gönderebilirsin.
         </p>
 
         <div className="dossier-form">
-          <span className="dossier-form-label">// KATKI TÜRÜNÜ SEÇ (BİRDEN FAZLA SEÇİLEBİLİR)</span>
+          <span className="dossier-form-label">// KAYIT TÜRÜ</span>
           <div className="type-chip-grid">
             {CONTRIBUTION_TYPES.map((type) => (
               <button
@@ -283,15 +226,15 @@ function Support() {
                 className={`type-chip ${selectedTypes.includes(type.id) ? 'selected' : ''}`}
                 onClick={() => toggleType(type.id)}
               >
-                <span>{type.emoji}</span> {type.label}
+                {type.label}
               </button>
             ))}
           </div>
 
-          <span className="dossier-form-label">// EKLEMEK İSTEDİĞİN BİR NOT VAR MI? (OPSİYONEL)</span>
+          <span className="dossier-form-label">// KISA NOT VEYA LİNK (OPSİYONEL)</span>
           <textarea
             className="dossier-note"
-            placeholder="Örn. 2019 tiyatro provasından bir kamera arkası klibim var, paylaşmak isterim..."
+            placeholder="Örn. 2019 tiyatro provasından bir fotoğraf / video linki..."
             value={note}
             onChange={(e) => setNote(e.target.value)}
             maxLength={500}
@@ -300,20 +243,14 @@ function Support() {
 
         <div className="dossier-actions">
           <a href={mailtoHref} className="cta-btn">
-            KATKIDA BULUN ↗
+            MAİL İLE GÖNDER ↗
           </a>
           <button type="button" className="cta-btn secondary" onClick={handleCopyEmail}>
-            {copied ? 'KOPYALANDI ✓' : '✉️ MAİL ADRESİNİ KOPYALA'}
+            {copied ? 'ADRES KOPYALANDI ✓' : 'MAİL ADRESİNİ KOPYALA'}
           </button>
         </div>
 
         {copied && <div className="copied-toast">{CONTACT_EMAIL} panoya kopyalandı.</div>}
-
-        {visitCount !== null && visitCount > 1 && (
-          <div className="support-footnote">
-            BU SAYFAYI {visitCount}. KEZ ZİYARET EDİYORSUN — ARŞİV SENİNLE BÜYÜYOR.
-          </div>
-        )}
       </div>
     </div>
   );
