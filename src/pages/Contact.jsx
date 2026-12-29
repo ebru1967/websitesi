@@ -162,12 +162,14 @@ function Contact() {
             <h3><FaEnvelope /> İLETİŞİM KANALLARI</h3>
             
             <div className="disclaimer-box">
-              <span className="disclaimer-title">⚠️ ÖNEMLİ BİLGİLENDİRME</span>
-              <p className="disclaimer-text">
-                Bu platform ve iletişim adresi tamamen <strong>bağımsız bir hayran projesidir (Fan Club)</strong>. Aytek Şayan'ın resmi yönetimiyle bağlantısı yoktur. <br /><br />
-                Resmi oyunculuk, menajerlik ve işbirliği talepleri için lütfen <strong>ON Talent</strong> menajerlik ajansı ile iletişime geçiniz.
-              </p>
-            </div>
+  <span className="disclaimer-title">⚠️ ÖNEMLİ BİLGİLENDİRME</span>
+  <p className="disclaimer-text">
+    Bu platform ve iletişim adresi tamamen <strong>bağımsız bir hayran projesidir (Fan Club)</strong>. Aytek Şayan'ın resmi yönetimiyle bağlantısı yoktur. <br /><br />
+    Resmi oyunculuk, menajerlik ve işbirliği talepleri için lütfen <strong>ON Talent</strong> menajerlik ajansı ile iletişime geçiniz. <br /><br />
+    Arşivde yer alan tüm görsel ve yazılı içeriklerin telif hakları ilgili kaynaklara aittir; hak sahiplerinin talebi üzerine ilgili içerik derhal kaldırılır.
+  </p>
+</div>
+
 
             <p className="credits-text" style={{ marginBottom: '0.5rem' }}>Topluluk projeleri ve site arşivi için bize yazın:</p>
             <a href="mailto:aytekofc@gmail.com" className="contact-link">aytekofc@gmail.com</a>
